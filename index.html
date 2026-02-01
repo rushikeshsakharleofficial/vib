@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VIB - Package Repository</title>
+    <style>
+        body { font-family: monospace; max-width: 900px; margin: 40px auto; padding: 20px; background: #1a1a1a; color: #f0f0f0; }
+        h1 { color: #4CAF50; }
+        h2 { color: #2196F3; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        pre { background: #2d2d2d; padding: 15px; border-radius: 8px; overflow-x: auto; }
+        a { color: #4CAF50; }
+    </style>
+</head>
+<body>
+    <h1>VIB - Vim Backup</h1>
+    <p>Backup files before editing with vim/nano</p>
+    <p>By <a href="mailto:rushikesh.sakharle@linuxhardened.com">Rushikesh Sakharle</a></p>
+    
+    <h2>Features</h2>
+    <ul>
+        <li>Automatic timestamped backups before editing</li>
+        <li>Configurable backup directory (env/config)</li>
+        <li>Preserves file permissions and ownership</li>
+        <li>Zero external dependencies (pure Go)</li>
+        <li>Multi-arch: amd64 & arm64</li>
+    </ul>
+
+    <h2>APT Repository (Debian/Ubuntu)</h2>
+    <pre>
+echo "deb [trusted=yes] https://rushikeshsakharleofficial.github.io/vib/apt stable main" | sudo tee /etc/apt/sources.list.d/vib.list
+sudo apt update
+sudo apt install vib
+    </pre>
+
+    <h2>YUM Repository (RHEL/CentOS/Fedora)</h2>
+    <pre>
+sudo tee /etc/yum.repos.d/vib.repo &lt;&lt; 'REPO'
+[vib]
+name=VIB
+baseurl=https://rushikeshsakharleofficial.github.io/vib/rpm/$basearch/
+enabled=1
+gpgcheck=0
+REPO
+sudo yum install vib
+    </pre>
+
+    <h2>Usage</h2>
+    <pre>
+# Edit file (auto-backup)
+vib /etc/nginx/nginx.conf
+
+# Custom backup directory
+vib --backup-dir /backup /etc/hosts
+
+# Backup only (no edit)
+vib --no-edit file1.txt file2.txt
+
+# List backups
+vib --list /etc/nginx/nginx.conf
+
+# Use environment variable
+VIB_BACKUP_DIR=/backup vib /etc/hosts
+    </pre>
+
+    <h2>Direct Downloads</h2>
+    <h3>DEB</h3>
+    <ul>
+        <li><a href="apt/pool/main/vib_1.0.0-1_amd64.deb">vib_1.0.0-1_amd64.deb</a></li>
+        <li><a href="apt/pool/main/vib_1.0.0-1_arm64.deb">vib_1.0.0-1_arm64.deb</a></li>
+    </ul>
+    <h3>RPM</h3>
+    <ul>
+        <li><a href="rpm/x86_64/vib-1.0.0-1.x86_64.rpm">vib-1.0.0-1.x86_64.rpm</a></li>
+        <li><a href="rpm/aarch64/vib-1.0.0-1.aarch64.rpm">vib-1.0.0-1.aarch64.rpm</a></li>
+    </ul>
+
+    <h2>Source Code</h2>
+    <p><a href="https://github.com/rushikeshsakharleofficial/vib">View on GitHub</a></p>
+</body>
+</html>

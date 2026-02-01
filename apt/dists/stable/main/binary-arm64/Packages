@@ -1,0 +1,17 @@
+Package: vib
+Version: 1.0.0
+Architecture: arm64
+Maintainer: Rushikesh Sakharle <rushikesh.sakharle@linuxhardened.com>
+Filename: pool/main/vib_1.0.0-1_arm64.deb
+Size: 652032
+MD5sum: 0019cf112f6f6b533740e70b8b2e09e5
+SHA1: 21d373d5c5040b27ab8673d6fe44db078432dc04
+SHA256: a234a1aab7763fb1f417712f3474534f74e916993c9474e5a9895713d469e62b
+Section: utils
+Priority: optional
+Homepage: https://github.com/rushikeshsakharleofficial/global-sys-utils
+Description: Backup files before editing with vim/nano
+ vib (Vim Backup) automatically creates timestamped backups of files
+ before opening them in an editor. Written in Go with zero external
+ dependencies. Preserves file permissions and ownership.
+

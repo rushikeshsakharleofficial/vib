@@ -1,0 +1,17 @@
+Origin: vib
+Label: vib
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64
+Components: main
+Description: VIB Package Repository
+MD5Sum:
+ 0cdfd2ec7a5987deadb8a012a9e14aca 690 main/binary-amd64/Packages
+ 2a0021acc217c5ce79a43a51739ddf07 497 main/binary-amd64/Packages.gz
+ f1bac3afcfb04d10ca5e5fd800c05254 690 main/binary-arm64/Packages
+ 1ac454b9cdde026f7134edec8330aa97 499 main/binary-arm64/Packages.gz
+SHA256:
+ 310f62a244426b907d1a92d45490e78fd3aa5546c4af94dd50590a8a742881e9 690 main/binary-amd64/Packages
+ ff6854bafdef6848bde89681f94fb391b5ace62d342917ff2ca29fa7ef9ef95e 497 main/binary-amd64/Packages.gz
+ 5af52fc7bcaf22d4c529deedfa11a743326b26c3b28793a68d7ec6843a7b82b6 690 main/binary-arm64/Packages
+ ecef112e4d6ff8c0cda8691297b85989c68472ba06fb07d4eb4ba1faefa25e75 499 main/binary-arm64/Packages.gz
