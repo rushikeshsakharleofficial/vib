@@ -1,0 +1,11 @@
+Package: vib
+Version: {{VERSION}}
+Section: utils
+Priority: optional
+Architecture: {{ARCH}}
+Maintainer: Rushikesh Sakharle <rushikesh.sakharle@linuxhardened.com>
+Description: Backup files before editing with vim/nano
+ vib (Vim Backup) automatically creates timestamped backups of files
+ before opening them in an editor. Written in Go with zero external
+ dependencies. Preserves file permissions and ownership.
+Homepage: https://github.com/rushikeshsakharleofficial/global-sys-utils

@@ -1,0 +1,11 @@
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+.idea/
+.vscode/
+*.swp
+*.swo
+.claude/
+.DS_Store

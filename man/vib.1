@@ -1,0 +1,125 @@
+.\" Manpage for vib
+.\" Contact: rushikesh.sakharle@linuxhardened.com
+.TH VIB 1 "February 2026" "Version 1.0.0" "User Commands"
+
+.SH NAME
+vib \- backup files before editing with vim/nano
+
+.SH SYNOPSIS
+.B vib
+[\fIOPTIONS\fR] <file> [file2 ...]
+
+.SH DESCRIPTION
+.B vib
+(Vim Backup) automatically creates a timestamped backup of files before opening
+them in an editor. Written in Go with zero external dependencies.
+
+Backups are stored in a date-organized directory structure, preserving file
+permissions and ownership.
+
+.SH OPTIONS
+.TP
+.BR \-\-backup\-dir " " \fIpath\fR
+Custom backup directory. Default is <filedir>/vib_backup.
+
+.TP
+.BR \-\-editor " " \fIname\fR
+Editor to use (vim, nano, etc.). Default is auto-detected.
+
+.TP
+.BR \-\-no\-edit
+Only backup files, don't open editor.
+
+.TP
+.BR \-\-list
+List existing backups for specified files.
+
+.TP
+.BR \-\-version
+Display version information and exit.
+
+.TP
+.BR \-h
+Display help message and exit.
+
+.SH ENVIRONMENT VARIABLES
+.TP
+.B VIB_BACKUP_DIR
+Default backup directory for all operations.
+
+.TP
+.B EDITOR
+Preferred text editor.
+
+.SH CONFIGURATION FILE
+.I /etc/vib/vib.conf
+
+Configuration options:
+.RS
+.nf
+# Custom backup directory
+BACKUP_DIR = /var/backups/vib
+
+# Preferred editor
+EDITOR = vim
+.fi
+.RE
+
+.SH BACKUP STRUCTURE
+Backups are stored in the following structure:
+.RS
+<backup_dir>/<YYYY-MM-DD>/<filename>.<YYYY-MM-DD~HH:MM:SS>
+.RE
+
+For example:
+.RS
+/etc/nginx/vib_backup/2026-02-01/nginx.conf.2026-02-01~14:30:45
+.RE
+
+.SH EXAMPLES
+.TP
+Edit a file (auto-backup):
+.B vib /etc/nginx/nginx.conf
+
+.TP
+Use custom backup directory:
+.B vib --backup-dir /backup /etc/hosts
+
+.TP
+Backup multiple files without editing:
+.B vib --no-edit file1.txt file2.txt file3.txt
+
+.TP
+List backups for a file:
+.B vib --list /etc/nginx/nginx.conf
+
+.TP
+Use environment variable:
+.B VIB_BACKUP_DIR=/backup vib /etc/hosts
+
+.SH EXIT STATUS
+.TP
+.B 0
+Success
+.TP
+.B 1
+Error
+
+.SH FILES
+.TP
+.I /etc/vib/vib.conf
+Configuration file
+
+.SH SEE ALSO
+.BR vim (1),
+.BR nano (1),
+.BR cp (1)
+
+.SH BUGS
+Report bugs at https://github.com/rushikeshsakharleofficial/global-sys-utils/issues
+
+.SH AUTHOR
+Rushikesh Sakharle <rushikesh.sakharle@linuxhardened.com>
+
+.SH COPYRIGHT
+MIT License. This is free software.

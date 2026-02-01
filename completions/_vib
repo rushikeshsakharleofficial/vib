@@ -1,0 +1,14 @@
+#compdef vib
+
+_vib() {
+    _arguments -s \
+        '--backup-dir[Custom backup directory]:directory:_files -/' \
+        '--editor[Editor to use]:editor:(vim nano vi emacs)' \
+        '--no-edit[Only backup, do not open editor]' \
+        '--list[List backups for files]' \
+        '--version[Show version]' \
+        '-h[Show help]' \
+        '*:file:_files'
+}
+
+_vib "$@"
